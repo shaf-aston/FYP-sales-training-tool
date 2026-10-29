@@ -22,6 +22,7 @@ class Turn:
     phrases: tuple = ()     # their phrases this one says back
     meant: tuple = ()       # meaning lines this one says
     side: bool = False      # a side reply (fact, parked worry) that said the step again
+    bridged: bool = False   # ended on the step's `bridge` question
 
 
 class Echo:

@@ -765,6 +765,13 @@ def test_their_reply_to_that_question_is_heard_not_saved_and_the_goal_question_f
     assert not any(s.state.slots.values())
 
 
+def test_who_are_you_asked_again_never_says_the_same_question_twice_in_a_row(fake_embedder):
+    s = seller(fake_embedder)
+    s.opening()
+    asked = [s.reply(t)[0].rsplit(". ", 1)[-1] for t in ("who are you", "what is this", "who are you")]
+    assert len(set(asked)) == 3
+
+
 def test_who_are_you_later_in_the_call_goes_back_to_the_question_without_a_bridge(fake_embedder):
     s = seller(fake_embedder, step="goal_practical", slots={"outcome": "more money"})
     text, _ = s.reply("who are you")

@@ -138,11 +138,12 @@ class ScriptSeller:
         opened = price_open(self.method, self.state.step)
         v = self._ear.hear(text, self.state, opened)
         bridged = self.state.bridged
-        self.state = replace(v.ahead or self.state, waiting=False, bridged=False)  # early answers are kept whatever it was
+        self.state = replace(v.ahead or self.state, waiting=False)  # early answers are kept whatever it was
         if bridged and v.kind in ("answer", "says_nothing"):  # their reply to the getting-to-know-you question
-            return self._then_ask(self.cfg["bridge_ack"]), step.ui_stage, "bridge"
-        said, ui_stage, detail = self._respond(v, step, opened)
-        self.state = replace(Echo.settle(self.state, self._turn), repeated=self._turn.side)
+            said, ui_stage, detail = self._then_ask(self.cfg["bridge_ack"]), step.ui_stage, "bridge"
+        else:
+            said, ui_stage, detail = self._respond(v, step, opened)
+        self.state = replace(Echo.settle(self.state, self._turn), repeated=self._turn.side, bridged=self._turn.bridged)
         return said, ui_stage, detail or v.heard_as
 
     def _respond(self, v, step, opened):
@@ -165,8 +166,8 @@ class ScriptSeller:
         if v.kind == "fact":
             f = self.offer.facts[v.name]
             lead = self._filler.fill(f.late_answer if opened and f.late_answer else f.answer, {})
-            if f.bridge and step.bridge:
-                self.state = replace(self.state, bridged=True)
+            if f.bridge and step.bridge and not (self.state.bridged or self.state.repeated):  # never twice in a row
+                self._turn.bridged = True
                 return f"{lead} {step.bridge}", step.ui_stage, ""
             return self._then_ask(lead), step.ui_stage, ""
         if v.kind == "question":
