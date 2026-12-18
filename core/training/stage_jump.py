@@ -6,7 +6,6 @@
 
 Either way the learner first sees the recap ("So far, you/they said") and may change the answers."""
 
-import random
 import re
 
 from core.buy_mode.script_engine.method import load_method, load_stage_jump

@@ -2,7 +2,7 @@
 import pytest
 
 from core.buy_mode.script_engine.method import load_method, load_stage_jump
-from test_script_scenarios import CAT, seller
+from test_script_scenarios import seller
 
 STAGES = ["intent", "logical", "emotional", "pitch", "outcome"]
 
