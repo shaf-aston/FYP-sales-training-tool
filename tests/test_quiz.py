@@ -92,7 +92,7 @@ def test_next_move_merges_llm_feedback_and_uses_score_fallback(monkeypatch):
 
     llm_payload = {
         "score": 110,
-        "alignment": "unexpected",
+        "alignment": "strong",  # the AI disagreeing never changes the label
         "feedback": "Great focus.",
         "strengths": ["Used an open question."],
         "improvements": ["Add more detail."],

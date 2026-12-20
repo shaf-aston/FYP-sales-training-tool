@@ -146,18 +146,13 @@ def _merge_open_ended_result(mode: str, rules: dict, llm_result: dict) -> dict:
         "coach_tip": rules["coach_tip"],
     }
 
+    # The label comes from the rules' score too, so it never contradicts the feedback.
     bands = config["scoring"]
     if mode == "next_move":
-        merged["alignment"] = (
-            llm_result["alignment"]
-            if llm_used and llm_result.get("alignment") in _ENUMS["alignment"]
-            else range_label(score, bands["alignment_bands"], ["weak", "partial", "strong"])
-        )
+        merged["alignment"] = range_label(score, bands["alignment_bands"], ["weak", "partial", "strong"])
     else:
-        merged["understanding"] = (
-            llm_result["understanding"]
-            if llm_used and llm_result.get("understanding") in _ENUMS["understanding"]
-            else range_label(score, bands["understanding_bands"], ["needs_work", "partial", "good", "excellent"])
+        merged["understanding"] = range_label(
+            score, bands["understanding_bands"], ["needs_work", "partial", "good", "excellent"]
         )
     return merged
 
