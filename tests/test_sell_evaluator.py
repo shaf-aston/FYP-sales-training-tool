@@ -64,3 +64,11 @@ def test_no_objection_says_so():
     oh = evaluator._criteria_scores(history, load_buyer_config()["evaluation"])["objection_handling"]
     assert oh["feedback"] == load_buyer_config()["evaluation"]["criteria"]["objection_handling"]["none"]
     assert oh["measured"] is False
+
+
+def test_a_skill_with_no_evidence_leaves_the_grade_alone():
+    """Found live: grade D beside 100% flow and 90% discovery, pulled down by the no-objection stand-in."""
+    criteria = load_buyer_config()["evaluation"]["criteria"]
+    scores = {name: {"score": 90, "measured": True} for name in criteria}
+    scores["objection_handling"] = {"score": 10, "measured": False}
+    assert evaluator._weighted_overall(scores, criteria) == 90
