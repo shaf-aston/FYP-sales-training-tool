@@ -150,7 +150,6 @@ export const storageKeys = {
   coachStyle: "trainingStyle",
   ttsSpeed: "ttsPlaybackSpeed",
   autoSendDictation: "autoSendDictation",
-  helpSeen: "helpSeen",
   drillSchedule: "drillSchedule.v1",
   debug: "debug",
   /** The learner's product details for the sell-mode buyer (knowledge base page); sent with each new sell call. */

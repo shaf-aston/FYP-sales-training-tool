@@ -125,7 +125,7 @@ export function ChatHeader() {
           className={s.panels}
           aria-controls={config.ids.panels}
           onClick={() => showPanels()}
-          aria-label={staged ? `Stage ${at + 1} of ${STAGE_STEPS.length}. Show stage and tools` : undefined}
+          aria-label={staged ? `${panelsLabel}: show stage and tools` : undefined}
         >
           {panelsLabel}
         </Button>

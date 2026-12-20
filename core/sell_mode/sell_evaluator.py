@@ -7,11 +7,14 @@ from core.infra.phrases import says_any
 
 
 def _weighted_overall(criteria_scores: dict, criteria: dict) -> int:
-    """Combine criterion scores into one weighted overall score (0-100)."""
-    total = sum(
-        clamp_score(criteria_scores[name]["score"]) * info["weight"] for name, info in criteria.items()
-    )
-    return clamp_score(round(total))
+    """Combine criterion scores into one weighted overall score (0-100).
+
+    Only measured criteria count, their weights scaled to fill the total: a stand-in (no objection raised)
+    must not pull the grade down beside real praise. With none measured, every stand-in counts."""
+    counted = {n: i for n, i in criteria.items() if criteria_scores[n]["measured"]} or criteria
+    weight = sum(info["weight"] for info in counted.values())
+    total = sum(clamp_score(criteria_scores[name]["score"]) * info["weight"] for name, info in counted.items())
+    return clamp_score(round(total / weight))
 
 
 def _criteria_scores(conversation_history: list[dict], evaluation: dict) -> dict:
