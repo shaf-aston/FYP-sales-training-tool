@@ -268,7 +268,8 @@ def test_a_pause_is_a_pause_on_any_step(step):
 
 @pytest.mark.parametrize("said", ["Hi, yeah I have a few minutes.", "yeah I've got a minute", "sure, I have time"])
 def test_saying_you_have_time_is_no_pause(said):
-    """Live (22 Dec): "Hi, yeah I have a few minutes." to the opening got "No problem, take your time." and no question."""
+    """Live (22 Dec): "Hi, yeah I have a few minutes." to the opening got "No problem, take your time." and no
+    question; then, with pause ruled out, it was saved as the goal ("Got it, you have a few minutes.")."""
     from core.buy_mode.script_engine.engine import ScriptState
     from core.buy_mode.script_engine.seller import ScriptSeller
 
@@ -277,7 +278,8 @@ def test_saying_you_have_time_is_no_pause(said):
                           make_embedder(cfg, ROOT), _down)
     seller.reset(ScriptState(step="01"))
     line = seller.reply(said)[0]
-    assert "take your time" not in line and "?" in line
+    assert line.startswith("Great, thanks for making the time.") and line.endswith("?")
+    assert seller.state.step == "01"   # the goal question again, nothing saved
 
 
 def test_vague_opening_answer_gets_a_dig_not_an_objection_line():
