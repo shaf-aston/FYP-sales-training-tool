@@ -95,6 +95,16 @@ interruptions:
       - "you watching the football later"   # draft: round 46, kept small talk with the floor above
       - "nice day today, isn't it"   # draft: round 46, same
     reply: "Ha, all good here. Let's keep the time about you though."
+  has_time:   # live 22 Dec: "Hi, yeah I have a few minutes." to the opener got "take your time", then was saved as the goal
+    draft: true
+    never_with: [not, "don't", dont, "haven't", havent, "no time", "can't", cant]   # "I don't have time for this" is frustration
+    examples:
+      - "yeah I have a few minutes"
+      - "sure, I've got time"
+      - "yes I can talk now"
+      - "I've got about ten minutes"
+      - "yeah now's good"
+    reply: "Great, thanks for making the time."
   back:
     draft: true
     after_wait: true
