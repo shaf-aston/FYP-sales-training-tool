@@ -58,7 +58,7 @@ interruptions:
   pause:
     draft: true
     after: wait
-    never_with: [support, provide]   # draft: round 97 callers, "have to support my kids" got "take your time", near "hang on, I need to sort the kids out"
+    never_with: [support, provide, "have a few", "got a few", "have a minute", "got a minute", "have time", "got time", "have a sec", "got a sec"]   # draft: round 97 callers, "have to support my kids" got "take your time", near "hang on, I need to sort the kids out"; live 22 Dec, "yeah I have a few minutes" (they have time) got it too
     min_score: 0.74   # draft: real pauses score 0.76+ ("bear with me"); one word it has never seen does not ("tiktok": 0.67 got "take your time")
     examples:
       - "hold on a second"

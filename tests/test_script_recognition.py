@@ -266,6 +266,20 @@ def test_a_pause_is_a_pause_on_any_step(step):
     assert seller.state.step == step
 
 
+@pytest.mark.parametrize("said", ["Hi, yeah I have a few minutes.", "yeah I've got a minute", "sure, I have time"])
+def test_saying_you_have_time_is_no_pause(said):
+    """Live (22 Dec): "Hi, yeah I have a few minutes." to the opening got "No problem, take your time." and no question."""
+    from core.buy_mode.script_engine.engine import ScriptState
+    from core.buy_mode.script_engine.seller import ScriptSeller
+
+    cfg = load_yaml("script/engine.yaml")
+    seller = ScriptSeller(cfg, load_method("cat"), load_offer(cfg["products"]["high_ticket_sales_mentorship"]["offer"]), load_common_sense(),
+                          make_embedder(cfg, ROOT), _down)
+    seller.reset(ScriptState(step="01"))
+    line = seller.reply(said)[0]
+    assert "take your time" not in line and "?" in line
+
+
 def test_vague_opening_answer_gets_a_dig_not_an_objection_line():
     seller = _real_seller()
     text, _ = seller.reply("I want to make money online")
